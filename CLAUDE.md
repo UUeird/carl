@@ -16,15 +16,11 @@ done / next*, see the roadmap (below).
    In Progress / Done; shipped stories get archived to its Changelog.
    - **Edit it via the `tada` MCP server** wired in [.mcp.json](.mcp.json)
      (`view_board`, `add_story`, `set_status`, `update_story`, `board_url`, …).
-     It runs `$TADA_HOME/app/mcp/server.ts` from a local
-     [tada](https://github.com/UUeird/tada) clone and reads `PROD_MONGODB_URI`
-     from `$TADA_HOME/app/.env.local`. **On a new machine:** clone `tada`,
-     `npm install` in its `app/`, create that `.env.local`, add
-     `export TADA_HOME=/path/to/your/tada` to `~/.zshrc`, and create a
-     gitignored `.env.local` in this repo's root containing
-     `TADA_OWNER_EMAIL=<board owner's email>` (kept out of this public repo).
-     Then fully reload the editor window. If the server fails to start, check
-     those.
+     It connects to tada's hosted server (`https://mcp.tada-ai.app/mcp`), and the
+     `X-Tada-Board` header there names this project's board. **On a new
+     machine:** start Claude Code in this repo, approve the `tada` server if
+     asked, then run `/mcp`, pick `tada` and sign in. There is no key or local
+     tada clone to set up.
 3. **[CHANGELOG.md](CHANGELOG.md)** — shipped changes.
 4. **Skills** in [.claude/skills/](.claude/skills/), ported from tada:
    `/tada` (pick up the In Progress story and work it), `/change-feature`

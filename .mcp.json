@@ -1,17 +1,11 @@
 {
   "mcpServers": {
     "tada": {
-      "command": "${TADA_HOME}/app/node_modules/.bin/tsx",
-      "args": [
-        "--env-file-if-exists=${TADA_HOME}/app/.env.local",
-        "--env-file-if-exists=.env.local",
-        "${TADA_HOME}/app/mcp/server.ts",
-        "--project",
-        "carl",
-        "--url",
-        "https://app.tada-ai.app",
-        "--prod"
-      ]
+      "type": "http",
+      "url": "https://mcp.tada-ai.app/mcp",
+      "headers": {
+        "X-Tada-Board": "samelawrence/carl"
+      }
     }
   }
 }
